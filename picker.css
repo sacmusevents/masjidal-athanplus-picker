@@ -55,3 +55,6 @@ html.dark .err { color: #F97066; }
 .other input { margin-bottom: .7em; }
 .other .where { margin-top: -.3em; }
 .other code { font-size: .9em; }
+.note { margin: 0 0 1em; padding: .55em .7em; font-size: .8em; line-height: 1.4; color: var(--text2);
+  background: rgba(11, 71, 168, .06); border: 1px solid var(--line); border-radius: 10px; }
+html.dark .note { background: rgba(122, 167, 255, .08); }

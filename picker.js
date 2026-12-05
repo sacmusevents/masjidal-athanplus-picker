@@ -142,13 +142,14 @@
   });
   /** check a typed Masjidal ID with Masjidal itself, then use it like a list choice */
   function useOther() {
-    var id = $('otherId').value.replace(/\s+/g, ''), name = $('otherName').value.replace(/[<>]/g, '').trim();
+    var id = $('otherId').value.replace(/\s+/g, '');
     if (!/^[A-Za-z0-9_-]{3,32}$/.test(id)) { fail('That doesn\'t look like a Masjidal ID.'); return; }
     var go = document.querySelector('.go'); go.disabled = true; $('err').hidden = true;
     fetch(CHECK + encodeURIComponent(id), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       go.disabled = false;
       if (!j || j.status !== 'success') { fail('No masjid with that ID on Masjidal.'); return; }
-      var m = { id: id, name: name || 'Masjid ' + id, city: '', tz: deviceTz() };
+      // no title: the scheduled Action backfills the real name/address when the masjid joins the list
+      var m = { id: id, name: 'Masjid ' + id, city: '', tz: deviceTz() };
       try { localStorage.setItem(LS_OTHER, JSON.stringify(m)); } catch (e) { /* this visit only */ }
       note(id);
       save(m.id);
